@@ -1,12 +1,13 @@
 ---
 // Top navigation. Full-bleed bar; the padding math keeps links aligned to the
 // 1200px content column while the bottom rule runs edge to edge.
+// Root-absolute anchors so the nav works from sub-pages (e.g. /work/vhakacha)
+// as well as the homepage.
 const links = [
-  { href: '#services', label: 'Services' },
-  { href: '#work', label: 'Work' },
-  { href: '#process', label: 'Process' },
-  { href: '#sectors', label: 'Sectors' },
-  { href: '#team', label: 'Team' },
+  { href: '/#services', label: 'Services' },
+  { href: '/#work', label: 'Work' },
+  { href: '/#process', label: 'Process' },
+  { href: '/#sectors', label: 'Sectors' },
 ];
 ---
 
@@ -14,7 +15,7 @@ const links = [
   class="nav"
   style="padding-inline:max(clamp(20px,5vw,72px), calc((100% - 1200px) / 2 + clamp(20px,5vw,72px)));gap:28px"
 >
-  <a href="#top" style="margin-right:auto;display:flex;align-items:center">
+  <a href="/" style="margin-right:auto;display:flex;align-items:center">
     <img
       src="/assets/cnote-horizontal-light.svg"
       alt="CNote Solutions"
@@ -31,5 +32,5 @@ const links = [
       </a>
     ))
   }
-  <a href="#contact" class="btn btn-primary" style="white-space:nowrap">Book a discovery call</a>
+  <a href="/#contact" class="btn btn-primary" style="white-space:nowrap">Let's talk</a>
 </nav>

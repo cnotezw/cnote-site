@@ -2,10 +2,10 @@
 import { site } from '../data/site';
 
 const company = [
-  { href: '#services', label: 'Services' },
-  { href: '#work', label: 'Selected work' },
-  { href: '#process', label: 'How we work' },
-  { href: '#team', label: 'Team' },
+  { href: '/#services', label: 'Services' },
+  { href: '/#work', label: 'Selected work' },
+  { href: '/#process', label: 'How we work' },
+  { href: '/#sectors', label: 'Sectors' },
 ];
 const build = ['Mobile apps', 'Web platforms', 'Integrations & APIs', 'Cloud & maintenance'];
 ---
@@ -14,7 +14,7 @@ const build = ['Mobile apps', 'Web platforms', 'Integrations & APIs', 'Cloud & m
   <div style="display:grid;grid-template-columns:minmax(260px,4fr) repeat(3,minmax(150px,2fr));gap:42px clamp(28px,4vw,72px);border-top:2px solid var(--color-divider);padding-top:42px">
     <div>
       <img src="/assets/cnote-horizontal.svg" alt="CNote Solutions" style="display:block;width:100%;max-width:240px;height:auto;margin:0 0 24px" />
-      <p style="font-size:15.5px;line-height:28px;color:#413d3b;margin:0;max-width:34ch">A four-person engineering team building apps, platforms and the integrations underneath them. Working since 2019.</p>
+      <p style="font-size:15.5px;line-height:28px;color:#413d3b;margin:0;max-width:34ch">We’re a small team of engineers building apps, platforms and the integrations underneath them — and we’ve been at it since 2019.</p>
     </div>
 
     <div>
@@ -36,7 +36,7 @@ const build = ['Mobile apps', 'Web platforms', 'Integrations & APIs', 'Cloud & m
       <div style="display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:24px">
         <a href={`mailto:${site.email}`}>{site.email}</a>
         <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
-        <a href="#contact" style="color:#201e1d">Book a discovery call</a>
+        <a href="/#contact" style="color:#201e1d">Let's talk</a>
       </div>
     </div>
   </div>

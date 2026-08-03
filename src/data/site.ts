@@ -1,6 +1,7 @@
 /*
  * All page content lives here — the equivalent of the old `renderVals()` in the
  * Claude design. Edit copy and lists in this one file; components read from it.
+ * Voice: warm and human, leading with track record + "built for real conditions".
  */
 
 export const site = {
@@ -19,11 +20,11 @@ export type Project = {
 };
 
 export const projects: Project[] = [
-  { slug: 'vhakacha', name: 'Vhakacha', sector: 'Tourism', copy: 'A travel and stays platform — listings, availability and booking in one flow.', href: '#contact' },
-  { slug: 'carebreak', name: 'Carebreak', sector: 'Health', copy: 'Respite-care scheduling that keeps carers, families and shifts in step.', href: '#contact' },
-  { slug: 'aen', name: 'AEN', sector: 'Agriculture', copy: 'Field data capture for teams working where the signal drops.', href: '#contact' },
-  { slug: 'lovejoy', name: 'Lovejoy Health', sector: 'Health', copy: 'Patient records and appointments for a growing private practice.', href: '#contact' },
-  { slug: 'wifiniti', name: 'Wifiniti', sector: 'Connectivity', copy: 'Prepaid internet access with vouchers, payments and usage in the customer’s hands.', href: '#contact' },
+  { slug: 'vhakacha', name: 'Vhakacha', sector: 'Tourism', copy: 'A travel and stays platform that brings listings, availability and booking into one simple flow.', href: '/work/vhakacha' },
+  { slug: 'carebreak', name: 'Carebreak', sector: 'Health', copy: 'Respite-care scheduling that keeps carers, families and shifts in step — so nobody falls through the gaps.', href: '/work/carebreak' },
+  { slug: 'aen', name: 'AEN', sector: 'Agriculture', copy: 'Field data capture for teams working out where the signal drops — it just keeps working offline.', href: '/work/aen' },
+  { slug: 'lovejoy', name: 'Lovejoy Health', sector: 'Health', copy: 'Patient records and appointments for a growing private practice, without the paperwork pile-up.', href: '/work/lovejoy' },
+  { slug: 'wifiniti', name: 'Wifiniti', sector: 'Connectivity', copy: 'Prepaid internet access — vouchers, payments and usage, all in the customer’s hands.', href: '/work/wifiniti' },
 ];
 
 export const clients: string[] = ['Vhakacha Pvt Ltd', 'TelOne', 'ACZ'];
@@ -31,41 +32,32 @@ export const clients: string[] = ['Vhakacha Pvt Ltd', 'TelOne', 'ACZ'];
 export type Service = { num: string; title: string; copy: string };
 
 export const services: Service[] = [
-  { num: '01', title: 'Mobile apps', copy: 'iOS and Android from a single codebase, or native where the hardware demands it. Offline-first when your users are not always online.' },
-  { num: '02', title: 'Web platforms', copy: 'Admin dashboards, customer portals and internal tools that stay fast once there is a decade of real data behind them.' },
-  { num: '03', title: 'Integrations', copy: 'Mobile money and card payments, SMS and WhatsApp, accounting and ERP systems — including the legacy one nobody wants to open.' },
-  { num: '04', title: 'API engineering', copy: 'Documented, versioned services your partners and your own future apps can build against without asking us how it works.' },
-  { num: '05', title: 'Cloud & deployment', copy: 'Environments, pipelines, backups and monitoring, sized to what you actually run — not to what a sales deck says you will.' },
-  { num: '06', title: 'Maintenance', copy: 'A fixed monthly retainer for updates, store releases, fixes and the small features that keep a product alive after launch.' },
-  { num: '07', title: 'Product design', copy: 'Screens drawn and agreed before a line is written, so the scope you sign off is the scope you get.' },
+  { num: '01', title: 'Mobile apps', copy: 'iOS and Android from one codebase — or fully native when the hardware calls for it. We build offline-first, because your users aren’t always online.' },
+  { num: '02', title: 'Web platforms', copy: 'Dashboards, customer portals and internal tools that stay fast even after a decade of real data has piled up behind them.' },
+  { num: '03', title: 'Integrations', copy: 'Mobile money and card payments, SMS and WhatsApp, accounting and ERP — including that legacy system nobody wants to open. We’ll open it.' },
+  { num: '04', title: 'API engineering', copy: 'Documented, versioned services your partners — and your own future apps — can build on without ever asking us how it works.' },
+  { num: '05', title: 'Cloud & deployment', copy: 'Environments, pipelines, backups and monitoring, sized to what you actually run — not to what a sales deck says you’ll need.' },
+  { num: '06', title: 'Maintenance', copy: 'A simple monthly retainer for updates, store releases, fixes and the small features that keep a product alive long after launch.' },
+  { num: '07', title: 'Product design', copy: 'Screens drawn and agreed before a line of code is written — so the scope you sign off is the scope you get.' },
 ];
 
 export type Step = { num: string; title: string; copy: string };
 
 export const steps: Step[] = [
-  { num: '01', title: 'Scope', copy: 'A short paid discovery. We map the flows, name what is out of scope, and put a number against the work. You leave with a written plan you own — whether or not you hire us.' },
-  { num: '02', title: 'Build', copy: 'Two-week cycles against a visible backlog. Every cycle ends with a build you can install on your own phone and a note on what changed. No status theatre.' },
-  { num: '03', title: 'Ship', copy: 'Store submissions, production environment, handover documentation and every credential issued in your name. The repository has been yours since the first commit.' },
-  { num: '04', title: 'Maintain', copy: 'Stay on a retainer, or take it in-house. If it is the second, we brief your team and stay reachable while they find their feet.' },
+  { num: '01', title: 'Scope', copy: 'We start with a short, paid discovery — mapping the flows, naming what’s out of scope, and putting a real number against the work. You walk away with a written plan you own, whether or not you hire us.' },
+  { num: '02', title: 'Build', copy: 'Then we build in two-week cycles against a backlog you can see. Every cycle ends with something you can install on your own phone and a plain note on what changed. No status theatre.' },
+  { num: '03', title: 'Ship', copy: 'When it’s ready, we handle store submissions, the production setup and the handover docs — with every credential issued in your name. The repository has been yours since commit one.' },
+  { num: '04', title: 'Maintain', copy: 'After launch, stay on a retainer or take it in-house. If it’s in-house, we brief your team and stay reachable while they find their feet.' },
 ];
 
 export type Sector = { title: string; copy: string };
 
 export const sectors: Sector[] = [
-  { title: 'Health', copy: 'Patient records, scheduling and care coordination — built for clinics, not for demos.' },
-  { title: 'Agriculture', copy: 'Field data capture, input and supply tracking, and platforms that work with intermittent signal.' },
-  { title: 'Tourism', copy: 'Listings, availability, bookings and the payment rails behind them.' },
-  { title: 'Ecommerce', copy: 'Storefronts, checkout, stock and fulfilment that survive a launch week.' },
-  { title: 'Finance', copy: 'Payments, lending workflows and reconciliation, with an audit trail that holds.' },
+  { title: 'Health', copy: 'Patient records, scheduling and care coordination — built for real clinics, not for demos.' },
+  { title: 'Agriculture', copy: 'Field data capture, input and supply tracking, and tools that keep working when the signal doesn’t.' },
+  { title: 'Tourism', copy: 'Listings, availability, bookings and the payment rails that sit behind them.' },
+  { title: 'Ecommerce', copy: 'Storefronts, checkout, stock and fulfilment that hold up through a launch week.' },
+  { title: 'Finance', copy: 'Payments, lending workflows and reconciliation — with an audit trail that actually holds.' },
 ];
 
 export const stack: string[] = ['TypeScript', 'React', 'React Native', 'Flutter', 'Node.js', 'Python', 'Laravel', 'PostgreSQL', 'AWS', 'Docker', 'CI/CD'];
-
-export type Member = { slug: string; name: string; role: string };
-
-export const team: Member[] = [
-  { slug: 'team-1', name: 'Name', role: 'Engineering lead' },
-  { slug: 'team-2', name: 'Name', role: 'Mobile engineer' },
-  { slug: 'team-3', name: 'Name', role: 'Backend engineer' },
-  { slug: 'team-4', name: 'Name', role: 'Product designer' },
-];
