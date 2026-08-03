@@ -1,0 +1,35 @@
+---
+// Top navigation. Full-bleed bar; the padding math keeps links aligned to the
+// 1200px content column while the bottom rule runs edge to edge.
+const links = [
+  { href: '#services', label: 'Services' },
+  { href: '#work', label: 'Work' },
+  { href: '#process', label: 'Process' },
+  { href: '#sectors', label: 'Sectors' },
+  { href: '#team', label: 'Team' },
+];
+---
+
+<nav
+  class="nav"
+  style="padding-inline:max(clamp(20px,5vw,72px), calc((100% - 1200px) / 2 + clamp(20px,5vw,72px)));gap:28px"
+>
+  <a href="#top" style="margin-right:auto;display:flex;align-items:center">
+    <img
+      src="/assets/cnote-horizontal-light.svg"
+      alt="CNote Solutions"
+      style="height:88px;width:auto;display:block"
+    />
+  </a>
+  {
+    links.map((l) => (
+      <a
+        href={l.href}
+        style="font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:#201e1d;white-space:nowrap"
+      >
+        {l.label}
+      </a>
+    ))
+  }
+  <a href="#contact" class="btn btn-primary" style="white-space:nowrap">Book a discovery call</a>
+</nav>

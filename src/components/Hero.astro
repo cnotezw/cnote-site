@@ -1,0 +1,103 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  // Which hero layout to render. The original design shipped an A/B switcher;
+  // pick the winner here instead. 'A' = centered stat row, 'B' = split with a
+  // definition list.
+  variant?: 'A' | 'B';
+}
+
+const { variant = 'A' } = Astro.props;
+
+const statsA = [
+  { value: '2019', label: 'Building since' },
+  { value: '11', label: 'Apps shipped, and counting' },
+  { value: '05', label: 'Sectors served' },
+  { value: '04', label: 'Engineers, no layers' },
+];
+
+const statsB = [
+  { label: 'Building since', value: '2019' },
+  { label: 'Apps shipped', value: '11' },
+  { label: 'Sectors', value: '05' },
+  { label: 'Engineers', value: '04' },
+  { label: 'Users served', value: '100+' },
+];
+---
+
+{
+  variant === 'A' && (
+    <section style="padding:112px 0 84px">
+      <div>
+        <div>
+          <h1 style="font-family:var(--font-heading);font-weight:800;font-size:clamp(42px,6.2vw,84px);line-height:1.06;letter-spacing:-0.02em;margin:0 0 0 -0.058em">
+            <span style="display:block">Four engineers.</span>
+            <span style="display:block">Eleven products shipped.</span>
+            <span style="display:block;color:#0080f8">No noise.</span>
+          </h1>
+          <p style="font-size:17px;line-height:28px;max-width:58ch;margin:38px 0 0;color:#201e1d">
+            CNote Solutions is a software engineering team. Since 2019 we have built mobile apps, web
+            platforms and the integrations underneath them for health, agriculture, tourism, ecommerce
+            and finance. You talk to the people writing the code, and the codebase is yours from the
+            first commit.
+          </p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
+            <a href="#contact" class="btn btn-primary">Book a discovery call</a>
+            <a href={`mailto:${site.email}`} class="btn btn-ghost">{site.email}</a>
+          </div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:42px 28px;margin-top:84px;padding-top:42px;border-top:2px solid var(--color-divider)">
+        {statsA.map((s) => (
+          <div>
+            <p style="font-family:var(--font-heading);font-weight:800;font-size:clamp(34px,3.4vw,48px);line-height:56px;color:#0080f8;margin:0 0 0 -0.045em">
+              {s.value}
+            </p>
+            <p style="font-size:13px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:#5c5856;margin:14px 0 0">
+              {s.label}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+{
+  variant === 'B' && (
+    <section style="padding:112px 0 84px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:56px clamp(32px,6vw,96px);align-items:start">
+      <div>
+        <h1 style="font-family:var(--font-heading);font-weight:800;font-size:clamp(40px,5.4vw,72px);line-height:1.06;letter-spacing:-0.02em;margin:0 0 0 -0.058em">
+          <span style="display:block">Built to be</span>
+          <span style="display:block">handed over.</span>
+        </h1>
+        <p style="font-size:17px;line-height:28px;max-width:52ch;margin:38px 0 0">
+          A four-person engineering team building apps and platforms for health, agriculture, tourism,
+          ecommerce and finance. Eleven products shipped since 2019 — each one handed over with its
+          documentation, its credentials and its repository in the client's name.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
+          <a href="#contact" class="btn btn-primary">Book a discovery call</a>
+          <a href={`tel:${site.phoneHref}`} class="btn btn-ghost">{site.phone}</a>
+        </div>
+      </div>
+      <div>
+        <dl style="margin:0">
+          {statsB.map((s, i) => (
+            <div
+              style={`display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-top:2px solid var(--color-divider);padding:16px 0${i === statsB.length - 1 ? ';border-bottom:2px solid var(--color-divider)' : ''}`}
+            >
+              <dt style="font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#5c5856">
+                {s.label}
+              </dt>
+              <dd style="font-family:var(--font-heading);font-weight:800;font-size:22px;margin:0">
+                {s.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  )
+}

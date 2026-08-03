@@ -1,0 +1,58 @@
+---
+import { projects, clients } from '../data/site';
+---
+
+<section id="work" style="padding:84px 0 56px">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:14px 42px;margin:0 0 42px">
+    <div>
+      <span style="display:block;font-size:13px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:#0053a8;margin:0 0 14px">Selected work</span>
+      <h2 style="font-family:var(--font-heading);font-weight:800;font-size:clamp(30px,3.4vw,44px);line-height:1.1;letter-spacing:-0.015em;margin:0 0 0 -0.03em;max-width:22ch">Eleven products. Five you can look at.</h2>
+    </div>
+    <p style="font-size:13px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:#5c5856;margin:0">2019 — 2026</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 clamp(20px,2.4vw,42px)">
+    {
+      projects.map((w) => (
+        <a
+          href={w.href}
+          class="work-card"
+          style="display:block;color:#201e1d;border-top:2px solid var(--color-divider);padding:20px 0 42px"
+        >
+          <div class="grayscale" style="width:100%;aspect-ratio:4/3;margin:0 0 20px">
+            {/* TODO: replace with <img src={`/assets/work/${w.slug}.jpg`} alt={w.name} .../> */}
+            <div class="image-slot">Screen from {w.name}</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:14px">
+            <h3 style="font-family:var(--font-heading);font-weight:800;font-size:20px;line-height:28px;letter-spacing:-0.01em;margin:0">
+              {w.name}
+            </h3>
+            <span style="font-size:11px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:#5c5856">
+              {w.sector}
+            </span>
+          </div>
+          <p style="font-size:14.5px;line-height:24px;color:#413d3b;margin:8px 0 0;max-width:32ch">
+            {w.copy}
+          </p>
+        </a>
+      ))
+    }
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 42px;border-top:2px solid var(--color-divider);padding-top:20px">
+    <span style="font-size:13px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:#5c5856">Worked with</span>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      {clients.map((c) => <span class="tag tag-outline">{c}</span>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Hover state that the original expressed via the runtime's style-hover prop. */
+  .work-card:hover {
+    color: #0053a8;
+  }
+  .work-card:hover {
+    border-top-color: #0080f8;
+  }
+</style>

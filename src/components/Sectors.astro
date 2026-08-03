@@ -1,0 +1,22 @@
+---
+import { sectors } from '../data/site';
+---
+
+<section id="sectors" style="padding:84px 0 56px">
+  <span style="display:block;font-size:13px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:#0053a8;margin:0 0 28px">Sectors</span>
+  <h2 style="font-family:var(--font-heading);font-weight:800;font-size:clamp(30px,3.4vw,44px);line-height:1.1;letter-spacing:-0.015em;margin:0 0 56px -0.03em;max-width:26ch">Five industries, one standard.</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 clamp(24px,3vw,56px)">
+    {
+      sectors.map((x) => (
+        <div style="border-top:2px solid var(--color-divider);padding:28px 0 42px">
+          <h3 style="font-family:var(--font-heading);font-weight:800;font-size:20px;line-height:28px;margin:0 0 10px">
+            {x.title}
+          </h3>
+          <p style="font-size:15px;line-height:26px;color:#413d3b;margin:0;max-width:28ch">
+            {x.copy}
+          </p>
+        </div>
+      ))
+    }
+  </div>
+</section>

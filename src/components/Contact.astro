@@ -1,0 +1,18 @@
+---
+import { site } from '../data/site';
+// Full-bleed blue poster. Render OUTSIDE the 1200px content container so the
+// blue spans edge to edge; the inner div re-establishes the column.
+---
+
+<section id="contact" style="background:#0080f8;color:#f3f2f2">
+  <div style="max-width:1200px;margin:0 auto;padding:84px clamp(20px,5vw,72px)">
+    <h2 style="font-family:var(--font-heading);font-weight:800;font-size:clamp(34px,4.2vw,56px);line-height:1.06;letter-spacing:-0.015em;margin:0 0 0 -0.058em;color:#f3f2f2">
+      <span style="display:block">Tell us what you need built.</span>
+      <span style="display:block">One call, no invoice attached.</span>
+    </h2>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:42px">
+      <a href={`mailto:${site.email}?subject=Discovery%20call`} class="btn btn-ghost" style="color:#f3f2f2;border-color:#f3f2f2">Book a discovery call</a>
+      <a href={`tel:${site.phoneHref}`} class="btn btn-ghost" style="color:#f3f2f2;border-color:#f3f2f2">{site.phone}</a>
+    </div>
+  </div>
+</section>

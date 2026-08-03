@@ -1,0 +1,22 @@
+---
+import { steps } from '../data/site';
+---
+
+<section id="process" style="padding:84px 0 42px">
+  <span style="display:block;font-size:13px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:#0053a8;margin:0 0 28px">How we work</span>
+  {
+    steps.map((p) => (
+      <div style="display:grid;grid-template-columns:minmax(64px,120px) minmax(0,340px) minmax(0,1fr);gap:14px clamp(24px,4vw,72px);align-items:baseline;border-top:2px solid var(--color-divider);padding:42px 0">
+        <p style="font-family:var(--font-heading);font-weight:800;font-size:15px;line-height:28px;margin:0">
+          {p.num}
+        </p>
+        <h3 style="font-family:var(--font-heading);font-weight:800;font-size:24px;line-height:28px;letter-spacing:-0.01em;margin:0">
+          {p.title}
+        </h3>
+        <p style="font-size:15.5px;line-height:28px;color:#413d3b;margin:0;max-width:52ch">
+          {p.copy}
+        </p>
+      </div>
+    ))
+  }
+</section>

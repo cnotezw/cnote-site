@@ -1,0 +1,49 @@
+---
+import { site } from '../data/site';
+
+const company = [
+  { href: '#services', label: 'Services' },
+  { href: '#work', label: 'Selected work' },
+  { href: '#process', label: 'How we work' },
+  { href: '#team', label: 'Team' },
+];
+const build = ['Mobile apps', 'Web platforms', 'Integrations & APIs', 'Cloud & maintenance'];
+---
+
+<footer style="padding:84px 0 42px">
+  <div style="display:grid;grid-template-columns:minmax(260px,4fr) repeat(3,minmax(150px,2fr));gap:42px clamp(28px,4vw,72px);border-top:2px solid var(--color-divider);padding-top:42px">
+    <div>
+      <img src="/assets/cnote-horizontal.svg" alt="CNote Solutions" style="display:block;width:100%;max-width:240px;height:auto;margin:0 0 24px" />
+      <p style="font-size:15.5px;line-height:28px;color:#413d3b;margin:0;max-width:34ch">A four-person engineering team building apps, platforms and the integrations underneath them. Working since 2019.</p>
+    </div>
+
+    <div>
+      <span style="display:block;font-size:11px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:#5c5856;margin:0 0 18px">Company</span>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:24px">
+        {company.map((l) => <a href={l.href} style="color:#201e1d">{l.label}</a>)}
+      </div>
+    </div>
+
+    <div>
+      <span style="display:block;font-size:11px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:#5c5856;margin:0 0 18px">Build</span>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:24px;color:#413d3b">
+        {build.map((b) => <span>{b}</span>)}
+      </div>
+    </div>
+
+    <div>
+      <span style="display:block;font-size:11px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:#5c5856;margin:0 0 18px">Contact</span>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:24px">
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
+        <a href="#contact" style="color:#201e1d">Book a discovery call</a>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 42px;border-top:2px solid var(--color-divider);margin-top:42px;padding-top:20px;font-size:13px;line-height:24px;color:#5c5856">
+    <span>© 2026 CNote Solutions</span>
+    <span>Software engineering — apps, platforms, integrations</span>
+    <span>Replies within one working day</span>
+  </div>
+</footer>
