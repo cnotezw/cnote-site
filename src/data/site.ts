@@ -7,8 +7,10 @@
 export const site = {
   name: 'CNote Solutions',
   email: 'team@cnotesolutions.com',
-  phone: '+263 77 297 2923',
-  phoneHref: '+263772972923',
+  phone: '+1 443 261 9803',
+  phoneHref: '+14432619803',
+  phoneAlt: '+263 77 297 2923',
+  phoneAltHref: '+263772972923',
 };
 
 export type Project = {
@@ -23,6 +25,7 @@ export type Project = {
 // `slug` is used for the screenshot filename in /assets/work/<slug>.png.
 export const projects: Project[] = [
   { slug: 'vhakacha', name: 'Vhakacha', sector: 'Tourism', copy: 'A travel and stays platform that brings listings, availability and booking into one simple flow.', href: 'https://vhakachazw.firebaseapp.com/' },
+  { slug: 'sango', name: 'Sango', sector: 'Tourism', copy: 'A tourism portal for Zimbabwe — stays, tours, food and experiences, all bookable in one place.', href: 'https://sango-travel-client.vercel.app/' },
   { slug: 'carebreak', name: 'Carebreak', sector: 'Health', copy: 'Respite-care scheduling that keeps carers, families and shifts in step — so nobody falls through the gaps.', href: 'https://carebreak-app-xij9.vercel.app/' },
   { slug: 'aen', name: 'AEN', sector: 'Agriculture', copy: 'Field data capture for teams working out where the signal drops — it just keeps working offline.', href: 'https://aen-zw.vercel.app/' },
   { slug: 'lovejoy', name: 'Lovejoy Health', sector: 'Health', copy: 'Patient records and appointments for a growing private practice, without the paperwork pile-up.', href: 'https://lovejoy.health/' },
