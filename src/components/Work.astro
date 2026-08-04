@@ -17,11 +17,21 @@ import { projects, clients } from '../data/site';
         <a
           href={w.href}
           class="work-card"
+          target="_blank"
+          rel="noopener noreferrer"
           style="display:block;color:#201e1d;border-top:2px solid var(--color-divider);padding:20px 0 42px"
         >
-          <div class="grayscale" style="width:100%;aspect-ratio:4/3;margin:0 0 20px">
-            {/* TODO: replace with <img src={`/assets/work/${w.slug}.jpg`} alt={w.name} .../> */}
-            <div class="image-slot">Screen from {w.name}</div>
+          <div style="width:100%;aspect-ratio:4/3;margin:0 0 20px;overflow:hidden">
+            <img
+              src={`/assets/work/${w.slug}.jpg`}
+              alt={`${w.name} — screenshot of the live product`}
+              width="1100"
+              height="825"
+              loading="lazy"
+              decoding="async"
+              class="work-shot"
+              style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block"
+            />
           </div>
           <div style="display:flex;justify-content:space-between;align-items:baseline;gap:14px">
             <h3 style="font-family:var(--font-heading);font-weight:800;font-size:20px;line-height:28px;letter-spacing:-0.01em;margin:0">
@@ -51,8 +61,15 @@ import { projects, clients } from '../data/site';
   /* Hover state that the original expressed via the runtime's style-hover prop. */
   .work-card:hover {
     color: #0053a8;
-  }
-  .work-card:hover {
     border-top-color: #0080f8;
+  }
+  /* Screenshots sit greyscale, then reveal full colour + a subtle zoom on hover. */
+  .work-shot {
+    filter: grayscale(1) contrast(1.08);
+    transition: filter 0.35s ease, transform 0.45s ease;
+  }
+  .work-card:hover .work-shot {
+    filter: grayscale(0) contrast(1);
+    transform: scale(1.03);
   }
 </style>

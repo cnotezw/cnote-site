@@ -11,5 +11,8 @@
   },
   "dependencies": {
     "astro": "^5.6.1"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^25.4.0"
   }
 }

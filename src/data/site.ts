@@ -19,12 +19,14 @@ export type Project = {
   href: string;
 };
 
+// `href` points to the live product; the Work cards open these in a new tab.
+// `slug` is used for the screenshot filename in /assets/work/<slug>.png.
 export const projects: Project[] = [
-  { slug: 'vhakacha', name: 'Vhakacha', sector: 'Tourism', copy: 'A travel and stays platform that brings listings, availability and booking into one simple flow.', href: '/work/vhakacha' },
-  { slug: 'carebreak', name: 'Carebreak', sector: 'Health', copy: 'Respite-care scheduling that keeps carers, families and shifts in step — so nobody falls through the gaps.', href: '/work/carebreak' },
-  { slug: 'aen', name: 'AEN', sector: 'Agriculture', copy: 'Field data capture for teams working out where the signal drops — it just keeps working offline.', href: '/work/aen' },
-  { slug: 'lovejoy', name: 'Lovejoy Health', sector: 'Health', copy: 'Patient records and appointments for a growing private practice, without the paperwork pile-up.', href: '/work/lovejoy' },
-  { slug: 'wifiniti', name: 'Wifiniti', sector: 'Connectivity', copy: 'Prepaid internet access — vouchers, payments and usage, all in the customer’s hands.', href: '/work/wifiniti' },
+  { slug: 'vhakacha', name: 'Vhakacha', sector: 'Tourism', copy: 'A travel and stays platform that brings listings, availability and booking into one simple flow.', href: 'https://vhakachazw.firebaseapp.com/' },
+  { slug: 'carebreak', name: 'Carebreak', sector: 'Health', copy: 'Respite-care scheduling that keeps carers, families and shifts in step — so nobody falls through the gaps.', href: 'https://carebreak-app-xij9.vercel.app/' },
+  { slug: 'aen', name: 'AEN', sector: 'Agriculture', copy: 'Field data capture for teams working out where the signal drops — it just keeps working offline.', href: 'https://aen-zw.vercel.app/' },
+  { slug: 'lovejoy', name: 'Lovejoy Health', sector: 'Health', copy: 'Patient records and appointments for a growing private practice, without the paperwork pile-up.', href: 'https://lovejoy.health/' },
+  { slug: 'bantu', name: 'Bantu Afro Sound Society', sector: 'Music', copy: 'A home for Afro House and African music — releases, live sets and artist spotlights, all in one place.', href: 'https://www.bantuafrosoundsociety.com/' },
 ];
 
 export const clients: string[] = ['Vhakacha Pvt Ltd', 'TelOne', 'ACZ'];
