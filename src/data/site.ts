@@ -25,11 +25,11 @@ export type Project = {
 // `slug` is used for the screenshot filename in /assets/work/<slug>.png.
 export const projects: Project[] = [
   { slug: 'vhakacha', name: 'Vhakacha', sector: 'Tourism', copy: 'A travel and stays platform that brings listings, availability and booking into one simple flow.', href: 'https://vhakachazw.firebaseapp.com/' },
-  { slug: 'sango', name: 'Sango', sector: 'Tourism', copy: 'A tourism portal for Zimbabwe — stays, tours, food and experiences, all bookable in one place.', href: 'https://sango-travel-client.vercel.app/' },
   { slug: 'carebreak', name: 'Carebreak', sector: 'Health', copy: 'Respite-care scheduling that keeps carers, families and shifts in step — so nobody falls through the gaps.', href: 'https://carebreak-app-xij9.vercel.app/' },
   { slug: 'aen', name: 'AEN', sector: 'Agriculture', copy: 'Field data capture for teams working out where the signal drops — it just keeps working offline.', href: 'https://aen-zw.vercel.app/' },
   { slug: 'lovejoy', name: 'Lovejoy Health', sector: 'Health', copy: 'Patient records and appointments for a growing private practice, without the paperwork pile-up.', href: 'https://lovejoy.health/' },
   { slug: 'bantu', name: 'Bantu Afro Sound Society', sector: 'Music', copy: 'A home for Afro House and African music — releases, live sets and artist spotlights, all in one place.', href: 'https://www.bantuafrosoundsociety.com/' },
+  { slug: 'sango', name: 'Sango', sector: 'Tourism', copy: 'A tourism portal for Zimbabwe — stays, tours, food and experiences, all bookable in one place.', href: 'https://sango-travel-client.vercel.app/' },
 ];
 
 export const clients: string[] = ['Vhakacha Pvt Ltd', 'TelOne', 'ACZ'];
