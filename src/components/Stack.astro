@@ -2,15 +2,26 @@
 import { stack } from '../data/site';
 ---
 
-<section style="padding:84px 0 84px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px clamp(32px,6vw,96px);align-items:start">
+<section class="stack-grid">
   <div>
-    <span style="display:block;font-size:13px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:#0053a8;margin:0 0 14px">Stack</span>
-    <h2 style="font-family:var(--font-heading);font-weight:800;font-size:clamp(26px,2.6vw,32px);line-height:42px;letter-spacing:-0.015em;margin:0">Proven tools, chosen to last.</h2>
+    <span style="display:block;font-size:13px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent-soft);margin:0 0 14px">Stack</span>
+    <h2 style="font-family:var(--font-heading);font-weight:800;font-size:clamp(26px,2.6vw,32px);line-height:1.3;letter-spacing:-0.015em;margin:0">Proven tools, chosen to last.</h2>
   </div>
   <div>
-    <p style="font-size:15.5px;line-height:28px;color:#413d3b;margin:0 0 28px;max-width:52ch">We pick technology your next hire will already know and the community will still support years from now. Nothing we build should depend on us being the only ones who understand it.</p>
+    <p style="font-size:15.5px;line-height:28px;color:var(--color-body);margin:0 0 28px;max-width:52ch">We pick technology your next hire will already know and the community will still support years from now. Nothing we build should depend on us being the only ones who understand it.</p>
     <div style="display:flex;flex-wrap:wrap;gap:8px">
       {stack.map((t) => <span class="tag tag-outline">{t}</span>)}
     </div>
   </div>
 </section>
+
+<style>
+  .stack-grid {
+    padding: 84px 0; display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 28px clamp(32px, 6vw, 96px); align-items: start;
+  }
+  @media (max-width: 760px) {
+    .stack-grid { grid-template-columns: 1fr; gap: 24px; padding: 56px 0; }
+  }
+</style>

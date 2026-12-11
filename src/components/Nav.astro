@@ -1,36 +1,174 @@
 ---
-// Top navigation. Full-bleed bar; the padding math keeps links aligned to the
-// 1200px content column while the bottom rule runs edge to edge.
-// Root-absolute anchors so the nav works from sub-pages (e.g. /work/vhakacha)
-// as well as the homepage.
+import { site } from '../data/site';
+// Top navigation. Sticky full-bleed bar; padding math keeps content aligned to
+// the 1200px column while the bottom rule runs edge to edge.
+// Desktop: inline links + CTA. Mobile: a hamburger that opens a full-screen menu.
 const links = [
-  { href: '/#services', label: 'Services' },
-  { href: '/#work', label: 'Work' },
-  { href: '/#process', label: 'Process' },
-  { href: '/#sectors', label: 'Sectors' },
+  { href: '/#services', label: 'Services', num: '01' },
+  { href: '/#work', label: 'Work', num: '02' },
+  { href: '/#process', label: 'Process', num: '03' },
+  { href: '/#sectors', label: 'Sectors', num: '04' },
 ];
+const pad = 'max(clamp(20px,5vw,72px), calc((100% - 1200px) / 2 + clamp(20px,5vw,72px)))';
 ---
 
-<nav
-  class="nav"
-  style="padding-inline:max(clamp(20px,5vw,72px), calc((100% - 1200px) / 2 + clamp(20px,5vw,72px)));gap:28px"
->
-  <a href="/" style="margin-right:auto;display:flex;align-items:center">
-    <img
-      src="/assets/cnote-horizontal.svg"
-      alt="CNote Solutions"
-      style="height:88px;width:auto;display:block"
-    />
-  </a>
-  {
-    links.map((l) => (
-      <a
-        href={l.href}
-        style="font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:#201e1d;white-space:nowrap"
-      >
-        {l.label}
-      </a>
-    ))
+<header class="site-nav" style={`padding-inline:${pad}`}>
+  <a href="/" class="wordmark" aria-label="CNote Solutions home">cnote<span>.</span></a>
+
+  <nav class="nav-links" aria-label="Primary">
+    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+  </nav>
+
+  <a href="/#contact" class="btn btn-primary nav-cta">Let's talk</a>
+
+  <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- Full-screen mobile menu -->
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <div class="mm-top" style={`padding-inline:${pad}`}>
+    <span class="wordmark">cnote<span>.</span></span>
+    <button class="mm-close" aria-label="Close menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <nav class="mm-links" aria-label="Mobile">
+    {links.map((l) => (
+      <a href={l.href}><span class="mm-num">{l.num}</span>{l.label}</a>
+    ))}
+  </nav>
+
+  <div class="mm-contact">
+    <span class="mm-label">Get in touch</span>
+    <a href={`mailto:${site.email}`}>{site.email}</a>
+    <div class="mm-phones">
+      <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
+      <a href={`tel:${site.phoneAltHref}`}>{site.phoneAlt}</a>
+    </div>
+  </div>
+
+  <div class="mm-actions">
+    <a href="/#contact" class="btn btn-primary mm-cta">Let's talk</a>
+    <a href={`https://wa.me/${site.phoneHref.replace('+', '')}`} class="mm-icon mm-wa" aria-label="WhatsApp">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 0 1 0 16 8 8 0 0 1-4.1-1.1l-.3-.2-2.5.6.6-2.4-.2-.3A8 8 0 0 1 12 4zm-2.7 4c-.2 0-.5 0-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.3 3.8 2.1.8 2.5.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3c-.3-.1-1.5-.8-1.8-.9-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.8-.7-1.3-1.5-1.4-1.8-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-2c-.2-.5-.4-.4-.6-.4h-.5z"/></svg>
+    </a>
+    <a href={`tel:${site.phoneHref}`} class="mm-icon mm-call" aria-label="Call us">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+    </a>
+  </div>
+</div>
+
+<style>
+  .site-nav {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; gap: 28px;
+    padding-block: 14px;
+    background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--color-divider);
   }
-  <a href="/#contact" class="btn btn-primary" style="white-space:nowrap">Let's talk</a>
-</nav>
+  .wordmark {
+    font-family: var(--font-heading); font-weight: 900; font-size: 24px;
+    letter-spacing: -0.03em; color: var(--color-text); margin-right: auto;
+    display: inline-flex; align-items: center;
+  }
+  .wordmark span { color: var(--color-accent); }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-links a {
+    font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--color-body); white-space: nowrap;
+  }
+  .nav-links a:hover { color: var(--color-accent-soft); }
+  .nav-cta { white-space: nowrap; }
+
+  .nav-toggle {
+    display: none; flex-direction: column; gap: 4px;
+    background: rgba(255,255,255,0.06); border: 1px solid var(--color-border);
+    border-radius: 10px; padding: 10px; cursor: pointer;
+  }
+  .nav-toggle span { display: block; width: 20px; height: 2px; background: var(--color-text); }
+
+  /* Mobile menu */
+  .mobile-menu {
+    position: fixed; inset: 0; z-index: 60;
+    background: var(--color-bg);
+    display: flex; flex-direction: column;
+    opacity: 0; transform: translateY(-8px); transition: opacity .2s ease, transform .2s ease;
+  }
+  .mobile-menu[hidden] { display: none; }
+  .mobile-menu.open { opacity: 1; transform: none; }
+  .mm-top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-block: 14px;
+  }
+  .mm-close {
+    width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,0.06); border: 1px solid var(--color-border);
+    border-radius: 10px; color: var(--color-text); cursor: pointer;
+  }
+  .mm-links { display: flex; flex-direction: column; padding: 8px 24px 0; }
+  .mm-links a {
+    display: flex; align-items: baseline; gap: 14px;
+    font-family: var(--font-heading); font-weight: 800; font-size: 30px;
+    letter-spacing: -0.02em; color: var(--color-text);
+    padding: 18px 0; border-bottom: 1px solid var(--color-border);
+  }
+  .mm-num { font-family: var(--font-mono); font-size: 12px; color: var(--color-muted); font-weight: 400; }
+  .mm-contact { margin-top: auto; padding: 24px 24px 0; }
+  .mm-label {
+    display: block; font-family: var(--font-mono); font-size: 10px;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 10px;
+  }
+  .mm-contact > a { display: block; font-size: 15px; color: var(--color-body); margin-bottom: 8px; }
+  .mm-phones { display: flex; gap: 16px; font-size: 14px; }
+  .mm-phones a { color: var(--color-muted); }
+  .mm-actions { display: flex; gap: 8px; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); }
+  .mm-cta { flex: 1; height: 50px; font-size: 15px; border-radius: 12px; }
+  .mm-icon {
+    width: 50px; height: 50px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mm-wa { background: var(--color-whatsapp); }
+  .mm-call { background: rgba(255,255,255,0.08); border: 1px solid var(--color-border); color: var(--color-text); }
+
+  @media (max-width: 760px) {
+    .nav-links, .nav-cta { display: none; }
+    .nav-toggle { display: flex; }
+    .wordmark { font-size: 22px; }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector('.nav-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const closeBtn = menu?.querySelector('.mm-close');
+
+  function openMenu() {
+    if (!menu) return;
+    menu.hidden = false;
+    requestAnimationFrame(() => menu.classList.add('open'));
+    toggle?.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    document.body.classList.add('menu-open');
+  }
+  function closeMenu() {
+    if (!menu) return;
+    menu.classList.remove('open');
+    toggle?.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    document.body.classList.remove('menu-open');
+    setTimeout(() => { menu.hidden = true; }, 200);
+  }
+
+  toggle?.addEventListener('click', openMenu);
+  closeBtn?.addEventListener('click', closeMenu);
+  menu?.querySelectorAll('.mm-links a, .mm-cta').forEach((a) =>
+    a.addEventListener('click', closeMenu)
+  );
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu && !menu.hidden) closeMenu();
+  });
+</script>

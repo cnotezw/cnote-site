@@ -5,10 +5,10 @@ import { projects, clients } from '../data/site';
 <section id="work" style="padding:84px 0 56px">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:14px 42px;margin:0 0 42px">
     <div>
-      <span style="display:block;font-size:13px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:#0053a8;margin:0 0 14px">Selected work</span>
+      <span style="display:block;font-size:13px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent-soft);margin:0 0 14px">Selected work</span>
       <h2 style="font-family:var(--font-heading);font-weight:800;font-size:clamp(30px,3.4vw,44px);line-height:1.1;letter-spacing:-0.015em;margin:0 0 0 -0.03em;max-width:22ch">A look at some of what we've built.</h2>
     </div>
-    <p style="font-size:13px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:#5c5856;margin:0">2019 — 2026</p>
+    <p style="font-size:13px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-muted);margin:0">2019 — 2026</p>
   </div>
 
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 clamp(20px,2.4vw,42px)">
@@ -19,7 +19,7 @@ import { projects, clients } from '../data/site';
           class="work-card"
           target="_blank"
           rel="noopener noreferrer"
-          style="display:block;color:#201e1d;border-top:2px solid var(--color-divider);padding:20px 0 42px"
+          style="display:block;color:var(--color-text);border-top:2px solid var(--color-divider);padding:20px 0 42px"
         >
           <div style="width:100%;aspect-ratio:4/3;margin:0 0 20px;overflow:hidden">
             <img
@@ -37,11 +37,11 @@ import { projects, clients } from '../data/site';
             <h3 style="font-family:var(--font-heading);font-weight:800;font-size:20px;line-height:28px;letter-spacing:-0.01em;margin:0">
               {w.name}
             </h3>
-            <span style="font-size:11px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:#5c5856">
+            <span style="font-size:11px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-muted)">
               {w.sector}
             </span>
           </div>
-          <p style="font-size:14.5px;line-height:24px;color:#413d3b;margin:8px 0 0;max-width:32ch">
+          <p style="font-size:14.5px;line-height:24px;color:var(--color-body);margin:8px 0 0;max-width:32ch">
             {w.copy}
           </p>
         </a>
@@ -50,7 +50,7 @@ import { projects, clients } from '../data/site';
   </div>
 
   <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 42px;border-top:2px solid var(--color-divider);padding-top:20px">
-    <span style="font-size:13px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:#5c5856">Worked with</span>
+    <span style="font-size:13px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-muted)">Worked with</span>
     <div style="display:flex;flex-wrap:wrap;gap:8px">
       {clients.map((c) => <span class="tag tag-outline">{c}</span>)}
     </div>
@@ -60,8 +60,8 @@ import { projects, clients } from '../data/site';
 <style>
   /* Hover state that the original expressed via the runtime's style-hover prop. */
   .work-card:hover {
-    color: #0053a8;
-    border-top-color: #0080f8;
+    color: var(--color-accent-soft);
+    border-top-color: var(--color-accent);
   }
   /* Screenshots sit greyscale, then reveal full colour + a subtle zoom on hover. */
   .work-shot {

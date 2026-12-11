@@ -11,40 +11,69 @@ const build = ['Mobile apps', 'Web platforms', 'Integrations & APIs', 'Cloud & m
 ---
 
 <footer style="padding:84px 0 42px">
-  <div style="display:grid;grid-template-columns:minmax(260px,4fr) repeat(3,minmax(150px,2fr));gap:42px clamp(28px,4vw,72px);border-top:2px solid var(--color-divider);padding-top:42px">
+  <div class="footer-grid">
     <div>
-      <img src="/assets/cnote-horizontal.svg" alt="CNote Solutions" style="display:block;width:100%;max-width:240px;height:auto;margin:0 0 24px" />
-      <p style="font-size:15.5px;line-height:28px;color:#413d3b;margin:0;max-width:34ch">We’re a small team of engineers building apps, platforms and the integrations underneath them — and we’ve been at it since 2019.</p>
+      <span class="footer-wordmark">cnote<span>.</span></span>
+      <p style="font-size:15.5px;line-height:28px;color:var(--color-body);margin:0;max-width:34ch">We’re a small team of engineers building apps, platforms and the integrations underneath them — and we’ve been at it since 2019.</p>
     </div>
 
     <div>
-      <span style="display:block;font-size:11px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:#5c5856;margin:0 0 18px">Company</span>
+      <span class="footer-head">Company</span>
       <div style="display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:24px">
-        {company.map((l) => <a href={l.href} style="color:#201e1d">{l.label}</a>)}
+        {company.map((l) => <a href={l.href} style="color:var(--color-text)">{l.label}</a>)}
       </div>
     </div>
 
     <div>
-      <span style="display:block;font-size:11px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:#5c5856;margin:0 0 18px">Build</span>
-      <div style="display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:24px;color:#413d3b">
+      <span class="footer-head">Build</span>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:24px;color:var(--color-body)">
         {build.map((b) => <span>{b}</span>)}
       </div>
     </div>
 
     <div>
-      <span style="display:block;font-size:11px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:#5c5856;margin:0 0 18px">Contact</span>
+      <span class="footer-head">Contact</span>
       <div style="display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:24px">
         <a href={`mailto:${site.email}`}>{site.email}</a>
         <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
         <a href={`tel:${site.phoneAltHref}`}>{site.phoneAlt}</a>
-        <a href="/#contact" style="color:#201e1d">Let's talk</a>
+        <a href="/#contact" style="color:var(--color-text)">Let's talk</a>
       </div>
     </div>
   </div>
 
-  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 42px;border-top:2px solid var(--color-divider);margin-top:42px;padding-top:20px;font-size:13px;line-height:24px;color:#5c5856">
+  <div class="footer-base">
     <span>© 2026 CNote Solutions</span>
     <span>Software engineering — apps, platforms, integrations</span>
     <span>Replies within one working day</span>
   </div>
 </footer>
+
+<style>
+  .footer-grid {
+    display: grid; grid-template-columns: minmax(220px, 4fr) repeat(3, minmax(140px, 2fr));
+    gap: 42px clamp(28px, 4vw, 72px);
+    border-top: 2px solid var(--color-divider); padding-top: 42px;
+  }
+  .footer-wordmark {
+    display: block; font-family: var(--font-heading); font-weight: 900;
+    font-size: 28px; letter-spacing: -0.03em; color: var(--color-text); margin: 0 0 20px;
+  }
+  .footer-wordmark span { color: var(--color-accent); }
+  .footer-head {
+    display: block; font-size: 11px; line-height: 14px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--color-muted); margin: 0 0 18px;
+  }
+  .footer-base {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 42px;
+    border-top: 2px solid var(--color-divider); margin-top: 42px; padding-top: 20px;
+    font-size: 13px; line-height: 24px; color: var(--color-muted);
+  }
+
+  @media (max-width: 760px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
+  }
+  @media (max-width: 440px) {
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>

@@ -3,11 +3,11 @@
 // of the team working on the right.
 ---
 
-<section style="display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(24px,5vw,96px);align-items:center;padding:56px 0 84px">
+<section class="attn-grid">
   <div>
-    <span style="display:block;font-size:13px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:#0053a8;margin:0 0 14px">The work</span>
-    <h2 style="font-family:var(--font-heading);font-weight:800;font-size:clamp(26px,3vw,34px);line-height:42px;letter-spacing:-0.015em;margin:0">Fewer clients, closer attention.</h2>
-    <p style="font-size:15.5px;line-height:28px;color:#413d3b;margin:14px 0 0;max-width:44ch">Being a small team means we only take on work we can genuinely see through. That looks like honest scoping before the contract, a build in your hands every two weeks, and one engineer who knows your product well enough to answer without having to check.</p>
+    <span style="display:block;font-size:13px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent-soft);margin:0 0 14px">The work</span>
+    <h2 style="font-family:var(--font-heading);font-weight:800;font-size:clamp(26px,3vw,34px);line-height:1.2;letter-spacing:-0.015em;margin:0">Fewer clients, closer attention.</h2>
+    <p style="font-size:15.5px;line-height:28px;color:var(--color-body);margin:14px 0 0;max-width:44ch">Being a small team means we only take on work we can genuinely see through. That looks like honest scoping before the contract, a build in your hands every two weeks, and one engineer who knows your product well enough to answer without having to check.</p>
   </div>
   <figure class="grayscale" style="margin:0">
     {/* Authentic candid photo (Unsplash — free license, no attribution required). */}
@@ -22,3 +22,14 @@
     />
   </figure>
 </section>
+
+<style>
+  .attn-grid {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 28px clamp(24px, 5vw, 96px); align-items: center; padding: 56px 0 84px;
+  }
+  @media (max-width: 760px) {
+    .attn-grid { grid-template-columns: 1fr; gap: 28px; padding: 40px 0 56px; }
+    .attn-grid figure { order: -1; }
+  }
+</style>

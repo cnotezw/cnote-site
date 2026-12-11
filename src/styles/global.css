@@ -1,38 +1,45 @@
 /*
  * CNote Solutions — design tokens + utility classes.
- * Ported from the Modernist design system used by the original Claude design.
- * Rules that are deliberate: nothing has a rounded corner (--radius-md: 0),
- * dividers are 2px, accent is #0080f8 with #0053a8 for small accent text.
+ * Dark "Electric Glow" theme: near-black ground, electric-blue accent with a
+ * soft glow, light ink. Mobile-first. Hard corners kept from the modernist
+ * system (--radius-md: 0); dividers are 2px hairlines in low-opacity white.
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap');
 
 :root {
   /* type */
   --font-heading: "Archivo", system-ui, sans-serif;
   --font-body: "Archivo", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
   --font-heading-weight: 800;
 
-  /* ground + ink */
-  --color-bg: #f3f2f2;
-  --color-surface: #eae9e9;
-  --color-text: #201e1d;
-  --color-divider: color-mix(in srgb, #201e1d 40%, transparent);
+  /* ground + ink (dark) */
+  --color-bg: #0b0d12;
+  --color-surface: #11141b;
+  --color-panel: #151a22;
+  --color-text: #e9edf2;
+  --color-body: #aeb6c2;     /* body copy on dark */
+  --color-muted: #8a94a3;    /* uppercase labels, meta */
+  --color-divider: rgba(255, 255, 255, 0.10);
+  --color-border: rgba(255, 255, 255, 0.08);
 
-  /* accent ramp — the blue from the C.note mark */
-  --color-accent: #0080f8;
+  /* accent ramp — the blue from the C.note mark, brightened for dark */
+  --color-accent: #2f8bff;
+  --color-accent-soft: #6fb0ff;   /* small accent / eyebrow text */
   --color-accent-100: #eef5ff; --color-accent-200: #d6e7ff; --color-accent-300: #b3d2ff;
-  --color-accent-400: #71aeff; --color-accent-500: #2f8bff; --color-accent-600: #0069d6;
+  --color-accent-400: #71aeff; --color-accent-500: #2f8bff; --color-accent-600: #1a6fe0;
   --color-accent-700: #0053a8; --color-accent-800: #003c78; --color-accent-900: #0f2f4d;
 
-  /* neutrals */
-  --color-neutral-100: #f8f4f4; --color-neutral-200: #eae7e7; --color-neutral-300: #d7d3d3;
-  --color-neutral-400: #bab6b6; --color-neutral-500: #9b9797; --color-neutral-600: #7d7979;
-  --color-neutral-700: #605d5d; --color-neutral-800: #444141; --color-neutral-900: #2d2b2b;
+  /* brand solids */
+  --color-blue: #0080f8;     /* full-strength poster blue */
+  --color-whatsapp: #25d366;
 
   /* spacing + radius */
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
   --radius-md: 0px;
+
+  --mobile-bar-h: 72px;
 }
 
 * { box-sizing: border-box; }
@@ -45,13 +52,16 @@ body {
   color: var(--color-text);
   font-family: var(--font-body);
   text-wrap: pretty;
+  -webkit-font-smoothing: antialiased;
 }
 
-a { color: var(--color-accent-700); text-decoration: none; }
+a { color: var(--color-accent-soft); text-decoration: none; }
 a:hover { color: var(--color-accent); }
 
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-::selection { background: color-mix(in srgb, var(--color-accent) 30%, transparent); }
+::selection { background: color-mix(in srgb, var(--color-accent) 35%, transparent); }
+
+img { max-width: 100%; }
 
 /* — rules — */
 .hr {
@@ -70,12 +80,15 @@ a:hover { color: var(--color-accent); }
   border-radius: var(--radius-md);
 }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.btn-primary { background: var(--color-accent); color: var(--color-bg); }
-.btn-primary:hover { background: var(--color-accent-600); }
+.btn-primary {
+  background: var(--color-accent); color: #fff; border-color: var(--color-accent);
+  box-shadow: 0 0 24px rgba(47, 139, 255, 0.4);
+}
+.btn-primary:hover { background: var(--color-accent-600); color: #fff; }
 .btn-primary:active { background: var(--color-accent-700); }
-.btn-ghost { color: var(--color-accent); padding-inline: var(--space-1); }
-.btn-ghost:hover { background: color-mix(in srgb, var(--color-accent) 10%, transparent); }
-.btn-ghost:active { background: color-mix(in srgb, var(--color-accent) 18%, transparent); }
+.btn-ghost { color: var(--color-accent-soft); padding-inline: var(--space-1); }
+.btn-ghost:hover { background: color-mix(in srgb, var(--color-accent) 14%, transparent); }
+.btn-ghost:active { background: color-mix(in srgb, var(--color-accent) 22%, transparent); }
 
 /* — tags — */
 .tag {
@@ -83,27 +96,24 @@ a:hover { color: var(--color-accent); }
   letter-spacing: 0.02em; padding: 3px 10px;
   border-radius: calc(var(--radius-md) * 0.75);
 }
-.tag-outline { border: 1px solid var(--color-accent); color: var(--color-accent); }
-
-/* — navigation — */
-.nav {
-  display: flex; align-items: center; gap: var(--space-4);
-  padding: var(--space-3) var(--space-4);
-  border-bottom: 2px solid var(--color-divider);
-}
-.nav a { color: inherit; text-decoration: none; }
-.nav a:hover { color: var(--color-accent); }
+.tag-outline { border: 1px solid color-mix(in srgb, var(--color-accent) 60%, transparent); color: var(--color-accent-soft); }
 
 /* — imagery — */
-.grayscale { filter: grayscale(1) contrast(1.08); }
+.grayscale { filter: grayscale(1) contrast(1.05) brightness(0.92); }
 
-/* Placeholder for image slots (replaces the old drag-and-drop <image-slot>).
-   Swap these <div class="image-slot"> for real <img> as photos come in. */
 .image-slot {
   display: flex; align-items: center; justify-content: center;
   width: 100%; height: 100%;
   background: var(--color-surface);
-  border: 2px dashed color-mix(in srgb, var(--color-text) 25%, transparent);
+  border: 2px dashed color-mix(in srgb, var(--color-text) 20%, transparent);
   color: color-mix(in srgb, var(--color-text) 45%, transparent);
   font-size: 12px; letter-spacing: 0.04em; text-align: center; padding: 12px;
 }
+
+/* On mobile, leave room for the fixed action bar. */
+@media (max-width: 760px) {
+  body { padding-bottom: var(--mobile-bar-h); }
+}
+
+/* Hide the bottom action bar while the full-screen menu is open. */
+body.menu-open .mobile-bar { display: none; }

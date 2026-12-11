@@ -7,8 +7,8 @@
 export const site = {
   name: 'CNote Solutions',
   email: 'team@cnotesolutions.com',
-  phone: '+1 443 261 9803',
-  phoneHref: '+14432619803',
+  phone: '+263 77 872 6842',
+  phoneHref: '+263778726842',
   phoneAlt: '+263 77 297 2923',
   phoneAltHref: '+263772972923',
 };
